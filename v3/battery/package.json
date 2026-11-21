@@ -1,0 +1,52 @@
+{
+  "name": "@shenglin1001/battery",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "See this PC’s battery and Bluetooth device levels on the island.",
+  "keywords": ["电量", "电池", "蓝牙", "battery", "bluetooth", "airpods"],
+  "license": "MIT",
+  "author": "ShengLin1001",
+  "repository": "https://github.com/ShengLin1001/fuyu-plugin",
+  "engines": {
+    "fuyu": ">=0.3.11"
+  },
+  "scripts": {
+    "dev": "fuyu-plugin dev",
+    "build": "fuyu-plugin build",
+    "check": "fuyu-plugin check --market",
+    "package": "fuyu-plugin pack",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.8",
+    "eslint": "^10.14.0",
+    "fuyu-plugin": "^2.1.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "fuyu": {
+    "manifest": 1,
+    "displayName": {
+      "zh-CN": "电量",
+      "en": "Battery"
+    },
+    "description": {
+      "zh-CN": "在岛上查看这台电脑和蓝牙设备的电量。",
+      "en": "See this PC’s battery and Bluetooth device levels on the island."
+    },
+    "icon": "assets/icon.svg",
+    "screenshots": [
+      { "path": "screenshots/page.png", "caption": { "zh-CN": "电量页面：本机、已连接设备和上次读数", "en": "Battery page: this PC, connected devices, and last known levels" } },
+      { "path": "screenshots/bar.png", "caption": { "zh-CN": "收起条：并排的电池读数", "en": "Collapsed bar: battery levels at a glance" } }
+    ],
+    "categories": ["utilities", "information"],
+    "platforms": ["windows"],
+    "host": "dist/host.js",
+    "client": { "island": "dist/island.js" },
+    "inject": { "required": ["clients"] },
+    "slots": ["island.page/v1", "island.collapsed/v1"]
+  }
+}

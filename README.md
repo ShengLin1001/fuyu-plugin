@@ -1,6 +1,14 @@
 # 浮屿插件
 
-ShengLin1001 写的[浮屿](https://github.com/TixXin/fuyu)插件，一个文件夹一个插件。都用 Windows 自带的 PowerShell 运行，不用另外安装任何东西。
+ShengLin1001 写的[浮屿](https://github.com/TixXin/fuyu)插件，一个文件夹一个插件。
+
+## V3 插件
+
+- [电量](v3/battery/)（`@shenglin1001/battery`，Windows）：收起条显示电脑和蓝牙设备的电量。适用浮屿 0.3.11 及以上，尚未上架 V3 市场。
+
+## 旧版插件（V2）
+
+以下插件用 Windows 自带的 PowerShell 运行，只适用于仍支持 V2 宿主的浮屿。
 
 | 文件夹 | 插件 | 说明 |
 |---|---|---|

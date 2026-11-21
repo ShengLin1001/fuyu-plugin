@@ -1,0 +1,123 @@
+.battery {
+  display: grid;
+  gap: 12px;
+  padding: 8px;
+  min-width: 0;
+  font: 13px/1.4 var(--fuyu-plugin-font);
+  color: var(--fuyu-plugin-text);
+}
+
+.battery__list {
+  display: grid;
+  list-style: none;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.battery__list--remembered {
+  padding-top: 8px;
+  border-top: 1px solid var(--fuyu-plugin-border);
+}
+
+.battery__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--fuyu-plugin-radius);
+  background: var(--fuyu-plugin-surface);
+}
+
+.battery__identity {
+  display: grid;
+  min-width: 0;
+}
+
+.battery__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.battery__detail,
+.battery__note {
+  color: var(--fuyu-plugin-text-secondary);
+}
+
+.battery__detail {
+  font-size: 11px;
+}
+
+.battery__note {
+  margin: 0;
+}
+
+.battery__value {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.battery-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 1px 1px;
+  vertical-align: middle;
+}
+
+.battery-bar__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.battery-bar__cell {
+  --battery-fill: light-dark(#008300, #0ca30c);
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  align-items: flex-end;
+  width: 8px;
+  height: 13px;
+  padding: 1px;
+  border: 1px solid var(--fuyu-plugin-text-secondary);
+  border-radius: 2px;
+}
+
+.battery-bar__cell::before {
+  content: "";
+  position: absolute;
+  inset: -3px 2px auto;
+  height: 2px;
+  border-radius: 1px 1px 0 0;
+  background: var(--fuyu-plugin-text-secondary);
+}
+
+.battery-bar__cell:nth-of-type(3) { --battery-fill: light-dark(#2a78d6, #3987e5); }
+.battery-bar__cell:nth-of-type(4) { --battery-fill: light-dark(#b85281, #d55181); }
+.battery-bar__cell:nth-of-type(5) { --battery-fill: light-dark(#6250d6, #9085e9); }
+.battery-bar .battery-bar__cell--low { --battery-fill: var(--fuyu-plugin-warning); }
+.battery-bar .battery-bar__cell--critical { --battery-fill: var(--fuyu-plugin-danger); }
+
+.battery-bar__fill {
+  width: 100%;
+  height: var(--battery-level);
+  border-radius: 1px;
+  background: var(--battery-fill);
+}
+
+@media (forced-colors: active) {
+  .battery-bar__fill,
+  .battery-bar__cell::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

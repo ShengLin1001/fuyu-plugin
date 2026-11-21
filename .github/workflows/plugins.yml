@@ -24,3 +24,19 @@ jobs:
       - run: npx fuyu-plugin validate
       - run: node --test
       - run: npx fuyu-plugin pack
+  battery-v3:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: v3/battery
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run check
+      - run: npm run package
