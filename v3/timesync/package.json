@@ -1,0 +1,89 @@
+{
+  "name": "@shenglin1001/timesync",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Check clock drift, resync the Windows clock, and keep a fixed time zone.",
+  "keywords": [
+    "校时",
+    "Time sync",
+    "timesync"
+  ],
+  "license": "MIT",
+  "author": "ShengLin1001",
+  "repository": "https://github.com/ShengLin1001/fuyu-plugin",
+  "engines": {
+    "fuyu": ">=0.3.11"
+  },
+  "scripts": {
+    "dev": "fuyu-plugin dev",
+    "build": "fuyu-plugin build",
+    "check": "fuyu-plugin check --market",
+    "package": "fuyu-plugin pack",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.8",
+    "eslint": "^10.14.0",
+    "fuyu-plugin": "^2.1.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "fuyu": {
+    "manifest": 1,
+    "displayName": {
+      "zh-CN": "校时",
+      "en": "Time sync"
+    },
+    "description": {
+      "zh-CN": "查看时钟偏差，在 Windows 上校时并固定时区。",
+      "en": "Check clock drift, resync the Windows clock, and keep a fixed time zone."
+    },
+    "icon": "assets/icon.svg",
+    "categories": [
+      "utilities"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "host": "dist/host.js",
+    "client": {
+      "island": "dist/island.js"
+    },
+    "inject": {
+      "required": [
+        "clients",
+        "commands",
+        "config",
+        "messages/v1"
+      ]
+    },
+    "slots": [
+      "island.page/v1"
+    ],
+    "config": "assets/config.schema.json",
+    "network": [
+      "time.windows.com"
+    ],
+    "commands": [
+      {
+        "id": "resync",
+        "title": {
+          "zh-CN": "立即校时",
+          "en": "Sync now"
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "screenshots/page.png",
+        "caption": {
+          "zh-CN": "校时状态、任务和固定时区",
+          "en": "Clock offset, resync task and fixed time zone"
+        }
+      }
+    ]
+  }
+}

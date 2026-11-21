@@ -1,0 +1,8 @@
+.timesync { display: grid; gap: 8px; padding: 8px; color: var(--fuyu-plugin-text); font: 13px/1.45 var(--fuyu-plugin-font); }
+.timesync article { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 8px 12px; border: 1px solid var(--fuyu-plugin-border); border-radius: var(--fuyu-plugin-radius); }
+.timesync article > div:last-child { display: flex; gap: 4px; flex-wrap: wrap; }
+.timesync p { margin: 2px 0 0; color: var(--fuyu-plugin-text-secondary); overflow-wrap: anywhere; }
+.timesync p:empty { display: none; }
+.timesync button { font: inherit; color: inherit; background: var(--fuyu-plugin-surface); border: 1px solid var(--fuyu-plugin-border); border-radius: 6px; padding: 4px 8px; }
+.timesync button:disabled { opacity: .45; }
+.timesync__confirm { background: var(--fuyu-plugin-surface); }

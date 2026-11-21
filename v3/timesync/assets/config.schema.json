@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "timeZone": {
+      "type": "string",
+      "default": "",
+      "title": { "zh-CN": "固定时区", "en": "Fixed time zone" },
+      "description": { "zh-CN": "Windows 时区 ID，留空则不修改时区。", "en": "A Windows time zone ID. Leave empty to let Windows manage the zone." }
+    },
+    "language": {
+      "type": "string",
+      "default": "zh-CN",
+      "enum": ["zh-CN", "en"],
+      "title": { "zh-CN": "提醒语言", "en": "Notice language" }
+    }
+  }
+}

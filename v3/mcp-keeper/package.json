@@ -1,0 +1,74 @@
+{
+  "name": "@shenglin1001/mcp-keeper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Share installed local MCP servers across Claude Code sessions.",
+  "keywords": [
+    "MCP 常驻",
+    "MCP keeper",
+    "mcp-keeper"
+  ],
+  "license": "MIT",
+  "author": "ShengLin1001",
+  "repository": "https://github.com/ShengLin1001/fuyu-plugin",
+  "engines": {
+    "fuyu": ">=0.3.12-beta.2"
+  },
+  "scripts": {
+    "dev": "fuyu-plugin dev",
+    "build": "fuyu-plugin build",
+    "check": "fuyu-plugin check --market",
+    "package": "fuyu-plugin pack",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.8",
+    "eslint": "^10.14.0",
+    "fuyu-plugin": "^2.1.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "fuyu": {
+    "manifest": 1,
+    "displayName": {
+      "zh-CN": "MCP 常驻",
+      "en": "MCP keeper"
+    },
+    "description": {
+      "zh-CN": "让多个 Claude Code 会话共用已安装的本地 MCP 服务。",
+      "en": "Share installed local MCP servers across Claude Code sessions."
+    },
+    "icon": "assets/icon.svg",
+    "categories": [
+      "utilities"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "host": "dist/host.js",
+    "client": {
+      "island": "dist/island.js"
+    },
+    "inject": {
+      "required": [
+        "clients",
+        "secrets/v1"
+      ]
+    },
+    "slots": [
+      "island.page/v1"
+    ],
+    "screenshots": [
+      {
+        "path": "screenshots/page.png",
+        "caption": {
+          "zh-CN": "查看和还原共享的本机服务",
+          "en": "View or restore shared local servers"
+        }
+      }
+    ]
+  }
+}

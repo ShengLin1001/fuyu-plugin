@@ -1,0 +1,84 @@
+{
+  "name": "@shenglin1001/squeue",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "See your Slurm jobs and queue status on the island.",
+  "keywords": [
+    "作业队列",
+    "Job queue",
+    "squeue"
+  ],
+  "license": "MIT",
+  "author": "ShengLin1001",
+  "repository": "https://github.com/ShengLin1001/fuyu-plugin",
+  "engines": {
+    "fuyu": ">=0.3.11"
+  },
+  "scripts": {
+    "dev": "fuyu-plugin dev",
+    "build": "fuyu-plugin build",
+    "check": "fuyu-plugin check --market",
+    "package": "fuyu-plugin pack",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.8",
+    "eslint": "^10.14.0",
+    "fuyu-plugin": "^2.1.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "fuyu": {
+    "manifest": 1,
+    "displayName": {
+      "zh-CN": "作业队列",
+      "en": "Job queue"
+    },
+    "description": {
+      "zh-CN": "在岛上查看自己的 Slurm 作业和排队状态。",
+      "en": "See your Slurm jobs and queue status on the island."
+    },
+    "icon": "assets/icon.svg",
+    "categories": [
+      "developer"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "host": "dist/host.js",
+    "client": {
+      "island": "dist/island.js"
+    },
+    "inject": {
+      "required": [
+        "clients"
+      ],
+      "optional": [
+        "agents/v1"
+      ]
+    },
+    "slots": [
+      "island.page/v1",
+      "island.collapsed/v1"
+    ],
+    "screenshots": [
+      {
+        "path": "screenshots/page.png",
+        "caption": {
+          "zh-CN": "按电脑查看 Slurm 作业",
+          "en": "Slurm jobs grouped by computer"
+        }
+      },
+      {
+        "path": "screenshots/bar.png",
+        "caption": {
+          "zh-CN": "收起条汇总作业状态",
+          "en": "Collapsed island with queue totals"
+        }
+      }
+    ]
+  }
+}

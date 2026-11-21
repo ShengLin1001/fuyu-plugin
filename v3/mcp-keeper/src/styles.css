@@ -1,0 +1,9 @@
+.keeper { display: grid; gap: 8px; padding: 8px; color: var(--fuyu-plugin-text); font: 13px/1.45 var(--fuyu-plugin-font); }
+.keeper header, .keeper li, .keeper__confirm { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; }
+.keeper ul { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.keeper li, .keeper__confirm { background: var(--fuyu-plugin-surface); border-radius: var(--fuyu-plugin-radius); padding: 8px 12px; }
+.keeper p { margin: 2px 0 0; color: var(--fuyu-plugin-text-secondary); overflow-wrap: anywhere; }
+.keeper strong { overflow-wrap: anywhere; }
+.keeper li > div:last-child, .keeper__confirm > div:last-child { display: flex; flex-wrap: wrap; gap: 4px; }
+.keeper button { font: inherit; color: inherit; background: var(--fuyu-plugin-surface); border: 1px solid var(--fuyu-plugin-border); border-radius: 6px; padding: 4px 8px; }
+.keeper button:disabled { opacity: .45; }
