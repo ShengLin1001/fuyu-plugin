@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { claudeExe } from "./launch.ts";
-import { httpConfig, object, validName, type Recipe } from "./model.ts";
+import { httpConfig, object, RECIPES, validName, type Recipe } from "./model.ts";
 
 export type Config = Record<string, unknown>;
 export type Servers = Record<string, Config>;
@@ -52,6 +52,13 @@ export function isOriginal(current: Config | undefined, backup: Config) {
 
 export function isOurs(current: Config | undefined, recipe: Recipe) {
   return current !== undefined && isDeepStrictEqual(current, httpConfig(recipe));
+}
+
+export function matchRecipeEndpoint(current: Config | undefined): Recipe | null {
+  for (const recipe of Object.keys(RECIPES) as Recipe[]) {
+    if (isOurs(current, recipe)) return recipe;
+  }
+  return null;
 }
 
 export async function switchToHttp(cfg: ClaudeConfig, name: string, backup: Config, recipe: Recipe) {

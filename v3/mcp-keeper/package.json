@@ -1,6 +1,6 @@
 {
   "name": "@shenglin1001/mcp-keeper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Share installed local MCP servers across Claude Code sessions.",
   "keywords": [

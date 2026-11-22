@@ -1,9 +1,20 @@
 import type { Context } from "fuyu-plugin";
 import { secretsV1 } from "./secrets.ts";
-import { claudeConfig, isOriginal, isOurs, restore, switchToHttp, type Config, type Servers } from "./claude-config.ts";
-import { identify, launchFor } from "./launch.ts";
+import { claudeConfig, isOriginal, isOurs, matchRecipeEndpoint, restore, switchToHttp, type Config, type Servers } from "./claude-config.ts";
+import { identify, launchFor, type Launch } from "./launch.ts";
 import { INITIAL, RECIPES, TOPIC, object, retryDelay, validName, type Recipe, type Row, type State } from "./model.ts";
-import { startServer, type Running } from "./server.ts";
+import { listListeners, startServer, type Running } from "./server.ts";
+
+export function classifyUnmanaged(name: string, current: Config, launch: Launch | null, failed: boolean, listeningPorts: ReadonlySet<number>): Row {
+  if (current.url !== undefined || (current.type && current.type !== "stdio")) {
+    const legacyRecipe = matchRecipeEndpoint(current);
+    if (legacyRecipe) {
+      return { name, recipe: legacyRecipe, managed: false, state: "legacy", listening: listeningPorts.has(RECIPES[legacyRecipe].port) };
+    }
+    return { name, recipe: null, managed: false, state: "external" };
+  }
+  return { name, recipe: launch?.recipe ?? identify(current)?.recipe ?? null, managed: false, state: launch ? (failed ? "error" : "available") : "unsupported" };
+}
 
 type Saved = { original: Config; recipe: Recipe; phase: "switching" | "managed" | "restoring" };
 type Entry = { running?: Running; attempts: number; nextAt: number };
@@ -71,6 +82,10 @@ export function apply(ctx: Context) {
   async function present() {
     let servers = await claude.read();
     const names = (await secrets.list()).names.filter((id) => id.startsWith("mcp.") && selectable(id.slice(4))).map((id) => id.slice(4));
+    const hasUnmanagedLegacy = Object.entries(servers).some(([name, cfg]) => !names.includes(name) && matchRecipeEndpoint(cfg) !== null);
+    const listeningPorts = hasUnmanagedLegacy
+      ? new Set((await listListeners(stop.signal).catch(() => [])).filter((row) => row.address === "127.0.0.1" || row.address === "[::1]").map((row) => row.port))
+      : new Set<number>();
     const rows = await Promise.all([...new Set([...Object.keys(servers), ...names])].sort().map(async (name): Promise<Row | null> => {
       const saved = names.includes(name) ? await load(name) : null;
       let current = get(servers, name);
@@ -90,9 +105,10 @@ export function apply(ctx: Context) {
           return { name, recipe: saved.recipe, managed: true, state: failures.has(name) ? "error" : entries.get(name)?.running?.alive() ? "running" : "retry" };
         }
       }
-      if (!current || current.url !== undefined || (current.type && current.type !== "stdio")) return null;
-      const launch = selectable(name) ? await launchFor(current) : null;
-      return { name, recipe: launch?.recipe ?? identify(current)?.recipe ?? null, managed: false, state: launch ? failures.has(name) ? "error" : "available" : "unsupported" };
+      if (!current) return null;
+      const isHttp = current.url !== undefined || Boolean(current.type && current.type !== "stdio");
+      const launch = !isHttp && selectable(name) ? await launchFor(current) : null;
+      return classifyUnmanaged(name, current, launch, failures.has(name), listeningPorts);
     }));
     servers = await claude.read();
     publish(rows.filter((row): row is Row => row !== null).filter((row) => names.includes(row.name) || Object.hasOwn(servers, row.name)));

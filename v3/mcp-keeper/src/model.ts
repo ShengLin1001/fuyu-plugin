@@ -6,7 +6,8 @@ export const RECIPES = {
   "mobile-mcp": { port: 8933, package: "@mobilenext/mobile-mcp" },
 } as const;
 export type Recipe = keyof typeof RECIPES;
-export type Row = { name: string; recipe: Recipe | null; managed: boolean; state: "available" | "unsupported" | "running" | "retry" | "changed" | "error" };
+export type RowState = "available" | "unsupported" | "running" | "retry" | "changed" | "error" | "legacy" | "external";
+export type Row = { name: string; recipe: Recipe | null; managed: boolean; state: RowState; listening?: boolean };
 export type State = { rows: Row[]; available: boolean; busy: boolean; revision: number };
 export const INITIAL: State = { rows: [], available: true, busy: false, revision: 0 };
 export const endpoint = (recipe: Recipe) => `http://127.0.0.1:${RECIPES[recipe].port}/mcp`;
