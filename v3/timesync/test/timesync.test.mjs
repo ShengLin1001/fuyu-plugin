@@ -64,3 +64,9 @@ test("validates scripts and reads Windows status without touching system state",
   assert.equal(typeof status.zone, "string");
   assert.equal(typeof status.automatic, "boolean");
 });
+
+test("registers the owned task before removing the legacy task and preserves it on failure", { skip: process.platform !== "win32", timeout: 30_000 }, () => {
+  const exe = join(process.env.SystemRoot, "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
+  const result = spawnSync(exe, ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", join(import.meta.dirname, "task-fixture.ps1")], { encoding: "utf8", timeout: 20_000, windowsHide: true });
+  assert.equal(result.status, 0, result.stderr || String(result.error));
+});

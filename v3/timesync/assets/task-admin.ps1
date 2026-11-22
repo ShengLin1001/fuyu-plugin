@@ -18,7 +18,8 @@ function Set-ResyncTask([string]$Action, [string]$Xml) {
         $service.Connect()
         $root = $service.GetFolder('\')
         $folder = try { $service.GetFolder('\Fuyu') } catch {
-            if ($_.Exception.HResult -ne -2147024894 -and $_.Exception.HResult -ne -2147024893) { throw }
+            $reason = $_.Exception.GetBaseException()
+            if ($reason.HResult -ne -2147024894 -and $reason.HResult -ne -2147024893) { throw }
             $root.CreateFolder('Fuyu', 'D:P(A;;FA;;;BA)(A;;FA;;;SY)(A;;GRGX;;;AU)')
         }
         $flag = if ($current) { 4 } else { 2 }
