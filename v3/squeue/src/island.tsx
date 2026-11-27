@@ -63,9 +63,13 @@ export default function apply(ctx: Context) {
       cursor += total[state] * 100 / sum;
       return [`var(--queue-${state}) ${from}% ${cursor}%`];
     });
-    return <span className="queue-bar" title={tooltip}>
-      {sum > 0 && <span aria-hidden="true" className="queue-bar__pie" style={{ background: `conic-gradient(${stops.join(",")})` }} />}
-      <span aria-label={label}>{summary(total)}</span>{warning && <strong className="queue-bar__warning" aria-label={zhLocale() ? "查询异常" : "Query warning"}>!</strong>}
+    return <span className="queue-bar" title={tooltip} aria-label={label}>
+      <span
+        aria-hidden="true"
+        className={sum > 0 ? "queue-bar__ring" : "queue-bar__ring queue-bar__ring--empty"}
+        style={sum > 0 ? { background: `conic-gradient(${stops.join(",")})` } : undefined}
+      />
+      {warning && <strong className="queue-bar__warning" aria-label={zhLocale() ? "查询异常" : "Query warning"}>!</strong>}
     </span>;
   }
   ctx.slots.add("island.page/v1", { id: "jobs", title: TITLE, component: Page });

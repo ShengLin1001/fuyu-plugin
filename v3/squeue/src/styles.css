@@ -13,9 +13,10 @@
 .queue dd { margin: 0; overflow-wrap: anywhere; user-select: text; }
 .queue p { margin: 4px 0; }
 .queue-bar { --queue-R: #60a32a; --queue-PD: #c34d24; --queue-CG: #4e9bd2; --queue-other: #8e53be; display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; font: 600 10px/1 var(--fuyu-plugin-font); font-variant-numeric: tabular-nums; }
-.queue-bar__pie { border-radius: 50%; width: 12px; height: 12px; flex: none; }
+.queue-bar__ring { border-radius: 50%; width: 24px; height: 24px; flex: none; box-sizing: border-box; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); }
+.queue-bar__ring--empty { -webkit-mask: none; mask: none; border: 2.5px solid color-mix(in srgb, var(--fuyu-plugin-text-secondary, #8e8e93) 55%, transparent); }
 .queue-bar__warning { color: var(--fuyu-plugin-warning, currentColor); }
 @media (prefers-color-scheme: light) {
   .queue-bar { --queue-R: #579820; --queue-PD: #913013; --queue-CG: #2870ad; --queue-other: #792d9b; }
 }
-@media (forced-colors: active) { .queue-bar__pie { display: none; } }
+@media (forced-colors: active) { .queue-bar__ring { -webkit-mask: none; mask: none; border: 2px solid CanvasText; } }
